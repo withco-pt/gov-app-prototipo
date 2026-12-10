@@ -109,6 +109,8 @@ body.mobile .phone{border-radius:0;box-shadow:none}
 .pl.a .lead{color:#a85d00}.pl.a .go2{background:#f4d083;color:#5c3a00}
 .pl.i .lead{color:var(--blue)}.pl.i .go2{background:#cfdbfb;color:var(--blue)}
 .pl:active{transform:scale(.98)}
+.plcap{position:absolute;left:28px;display:flex;align-items:center;gap:8px;height:20px;font-size:14px;line-height:20px;font-weight:600;color:#fff;pointer-events:none}
+.plcap .ic{width:18px;height:18px}
 .ci .c{position:relative}
 .bd{position:absolute;top:-6px;right:-6px;width:24px;height:24px;padding:0;border-radius:50%;background:var(--blue);color:#fff;font-size:12px;line-height:20px;font-weight:700;text-align:center;border:2px solid #e8f1fb;box-sizing:border-box;opacity:var(--av,0);transform:scale(calc(.6 + .4*var(--av,0)))}
 .proc{position:absolute;left:0;top:238px;width:360px;padding-bottom:24px}
@@ -125,6 +127,8 @@ body.mobile .phone{border-radius:0;box-shadow:none}
 .pc .px .st.r{color:#c4161c}.pc .px .st.a{color:#a85d00}.pc .px .st.i{color:var(--blue)}
 .pc .px .dt{display:block;color:#5a6373}
 .pc>.ic{width:20px;height:20px;flex:none;color:#10151f}
+.pcap{display:flex;align-items:center;gap:8px;margin:14px 16px 0 28px;font-size:14px;line-height:20px;font-weight:600;color:#2a3142}
+.pcap .ic{width:18px;height:18px}
 /* ---- ecrã Carteira e detalhe do cartão ---- */
 .phone.wopen .top{opacity:0}
 .top{transition:opacity .2s}
@@ -524,6 +528,9 @@ body.mobile .side,body.narrow .side{display:none}
 /* ---- embed (apresentação) ---- */
 body.embed{background:transparent;gap:0}
 body.embed .side{display:none}
+#tapdot{position:absolute;left:0;top:0;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(255,255,255,.6);box-shadow:0 0 0 2px rgba(255,255,255,.9),0 4px 14px rgba(8,16,40,.35);pointer-events:none;z-index:999;opacity:0;transition:opacity .2s ease,transform .2s ease}
+#tapdot.on{opacity:1}
+#tapdot.press{transform:scale(.78)}
 </style>
 </head>
 <body>
@@ -575,6 +582,7 @@ body.embed .side{display:none}
   <symbol id="i-wallet-f" viewBox="0 0 256 256"><path d="M216,64H56a8,8,0,0,1,0-16H192a8,8,0,0,0,0-16H56A24,24,0,0,0,32,56V184a24,24,0,0,0,24,24H216a16,16,0,0,0,16-16V80A16,16,0,0,0,216,64Zm-36,80a12,12,0,1,1,12-12A12,12,0,0,1,180,144Z"/></symbol>
   <symbol id="i-trash" viewBox="0 0 256 256"><path d="M216,48H176V40a24,24,0,0,0-24-24H104A24,24,0,0,0,80,40v8H40a8,8,0,0,0,0,16h8V208a16,16,0,0,0,16,16H192a16,16,0,0,0,16-16V64h8a8,8,0,0,0,0-16ZM96,40a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96Zm96,168H64V64H192ZM112,104v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Zm48,0v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Z"/></symbol>
   <symbol id="i-arrow-cr" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm45.66-93.66a8,8,0,0,1,0,11.32l-32,32a8,8,0,0,1-11.32-11.32L148.69,136H88a8,8,0,0,1,0-16h60.69l-18.35-18.34a8,8,0,0,1,11.32-11.32Z"/></symbol>
+  <symbol id="i-buildings" viewBox="0 0 256 256"><path d="M240,208H224V96a16,16,0,0,0-16-16H144V32a16,16,0,0,0-24.88-13.32L39.12,72A16,16,0,0,0,32,85.34V208H16a8,8,0,0,0,0,16H240a8,8,0,0,0,0-16ZM208,96V208H144V96ZM48,85.34,128,32V208H48ZM112,112v16a8,8,0,0,1-16,0V112a8,8,0,1,1,16,0Zm-32,0v16a8,8,0,0,1-16,0V112a8,8,0,1,1,16,0Zm0,56v16a8,8,0,0,1-16,0V168a8,8,0,0,1,16,0Zm32,0v16a8,8,0,0,1-16,0V168a8,8,0,0,1,16,0Z"/></symbol>
   <symbol id="i-plus" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></symbol>
   <symbol id="i-sliders" viewBox="0 0 256 256"><path d="M40,88H73a32,32,0,0,0,62,0h81a8,8,0,0,0,0-16H135a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16Zm64-24A16,16,0,1,1,88,80,16,16,0,0,1,104,64ZM216,168H199a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16h97a32,32,0,0,0,62,0h17a8,8,0,0,0,0-16Zm-48,24a16,16,0,1,1,16-16A16,16,0,0,1,168,192Z"/></symbol>
   <symbol id="i-bookmark" viewBox="0 0 256 256"><path d="M184,32H72A16,16,0,0,0,56,48V224a8,8,0,0,0,12.24,6.78L128,193.43l59.77,37.35A8,8,0,0,0,200,224V48A16,16,0,0,0,184,32Zm0,177.57-51.77-32.35a8,8,0,0,0-8.48,0L72,209.57V48H184Z"/></symbol>
@@ -614,9 +622,10 @@ body.embed .side{display:none}
           <button class="sc" style="left:184px;top:318px" data-t="Pagamentos" data-p="Veja o que tem a pagar"><svg class="ic" aria-hidden="true"><use href="#i-card"/></svg><span class="sc-txt"><b>Pagamentos</b><span>Veja o que tem a pagar</span></span></button>
         </div>
         <div class="layer" id="pills" role="group" aria-label="Ações por tratar">
-          <button class="pl r" id="plPasse" style="top:165px"><svg class="ic lead" aria-hidden="true"><use href="#i-warn"/></svg><span class="pt">Renove o seu Passe Navegante</span><span class="go2"><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></span></button>
-          <button class="pl a" style="top:226px"><svg class="ic lead" aria-hidden="true"><use href="#i-warn-c"/></svg><span class="pt">Envie um documento do Abono</span><span class="go2"><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></span></button>
-          <button class="pl i" style="top:287px"><svg class="ic lead" aria-hidden="true"><use href="#i-info"/></svg><span class="pt">Entregue a proposta do concurso</span><span class="go2"><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></span></button>
+          <button class="pl r" id="plPasse" style="top:154px"><svg class="ic lead" aria-hidden="true"><use href="#i-warn"/></svg><span class="pt">Renove o seu Passe Navegante</span><span class="go2"><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></span></button>
+          <button class="pl a" style="top:213px"><svg class="ic lead" aria-hidden="true"><use href="#i-warn-c"/></svg><span class="pt">Envie um documento do Abono</span><span class="go2"><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></span></button>
+          <p class="plcap" style="top:273px"><svg class="ic" aria-hidden="true"><use href="#i-buildings"/></svg>No perfil Padaria Lima</p>
+          <button class="pl i" style="top:299px"><svg class="ic lead" aria-hidden="true"><use href="#i-info"/></svg><span class="pt">Entregue a proposta do concurso</span><span class="go2"><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></span></button>
         </div>
         <div class="layer" id="circles">
           <button class="ci" style="left:40px" data-t="Processos" data-p="Veja o estado de um pedido"><span class="c"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg><span class="bd"><span aria-hidden="true">3</span><span class="vh">3 pendentes</span></span></span><span class="l">Processos</span></button>
@@ -656,6 +665,7 @@ body.embed .side{display:none}
             <div class="ph"><h2>Processos</h2><button data-t="Todos os processos">Ver todos</button></div>
             <button class="pc" id="pcPasse"><span class="pi"><svg class="ic" aria-hidden="true"><use href="#i-bus"/></svg></span><span class="px"><b>Renovação do Passe Navegante</b><span class="st r">Renovação por fazer</span><span class="dt">Prazo 31 dezembro 2026</span></span><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></button>
             <button class="pc" data-t="Abono de Família"><span class="pi"><svg class="ic" aria-hidden="true"><use href="#i-file-text"/></svg></span><span class="px"><b>Abono de Família</b><span class="st a">Enviar documento</span><span class="dt">Prazo 18 dezembro 2026</span></span><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></button>
+            <p class="pcap"><svg class="ic" aria-hidden="true"><use href="#i-buildings"/></svg>No perfil Padaria Lima</p>
             <button class="pc" data-t="Concurso público"><span class="pi"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg></span><span class="px"><b>Concurso público</b><span class="st i">Entregar proposta</span><span class="dt">Prazo 22 dezembro 2026</span></span><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></button>
           </div>
 
@@ -851,7 +861,7 @@ body.embed .side{display:none}
   function seg(x,a,b){return clamp((x-a)/(b-a))}
   var CATS = {
     'Processos':  [['i-clock','Veja o estado do último pedido'], ['i-file-plus','Junte um documento a um pedido'], ['i-bell-ring','Receba avisos sobre um pedido']],
-    'Carteira':   [['i-file-text','Veja o que expira em breve'], ['i-share','Partilhe um documento'], ['i-qr','Partilhe um documento com QR code']],
+    'Carteira':   [['i-file-text','Veja o que expira em breve'], ['i-share','Partilhe um documento'], ['i-qr','Valide um documento com QR code']],
     'Prazos':     [['i-clock','Veja os prazos desta semana'], ['i-cal-plus','Adicione um prazo ao calendário'], ['i-bell-ring','Receba um aviso antes do prazo']],
     'Pagamentos': [['i-receipt','Pague uma referência multibanco'], ['i-clock','Veja o que vence esta semana'], ['i-file-text','Descarregue um comprovativo']]
   };
@@ -882,7 +892,7 @@ body.embed .side{display:none}
     assist.style.opacity = String((1 - a) * (1 - th));
     assist.style.transform = 'translateY(' + (-p*26) + 'px)';
     assist.style.visibility = a >= 1 ? 'hidden' : 'visible';
-    var ae = ease(seg(av,.12,.85)), be = ease(seg(av,0,.35)), pe = ease(seg(av,.55,1)), S0 = lerp(148, 369, ae);
+    var ae = ease(seg(av,.12,.85)), be = ease(seg(av,0,.35)), pe = ease(seg(av,.55,1)), S0 = lerp(148, 375, ae);
     var sp2 = lerp(p, clamp((p - .05) / .55), ae);    // com ações, a pesquisa sobe mais cedo e os pills já saíram
     search.style.top = S0 + 'px';
     search.style.transform = 'translateY(' + (-sp2*(S0 - 110) + (715 - S0)*m - 14*th) + 'px)';
@@ -1978,11 +1988,62 @@ body.embed .side{display:none}
       if(b) b.click();
     }
   }
+  /* demonstração dos gestos na Carteira: um ponto mostra onde o dedo toca */
+  var lTok = 0, tapEl = null;
+  function tapDot(){ if(!tapEl){ tapEl = document.createElement('div'); tapEl.id = 'tapdot'; tapEl.setAttribute('aria-hidden', 'true'); phone.appendChild(tapEl); } return tapEl; }
+  function tapAt(x, y){ var d = tapDot(); d.style.left = x + 'px'; d.style.top = y + 'px'; }
+  function tapHide(){ if(tapEl) tapEl.classList.remove('on', 'press'); }
+  /* volta à Carteira sem passar pela home: esconde o ecrã, repõe o estado e volta a mostrar */
+  async function toWalletNow(){
+    phone.style.transition = 'opacity .2s ease'; phone.style.opacity = '0';
+    await sleep(220);
+    if(threadOn) killThread();
+    if(prefilled && qin.value === prefilled) qin.value = '';
+    prefilled = '';
+    cancelAnimationFrame(raf2); busy = false; pull = 0; wPull = 0;
+    mode = 'home'; chatFrom = 'home'; q = 0; cat = null; catV = 0;
+    boxes.querySelectorAll('.sc').forEach(function(b){ b.setAttribute('aria-pressed', 'false'); });
+    wClear(); render();
+    if(act) setAct(false);
+    wal.style.transition = 'none';
+    if(pane !== 'wallet') showPane('wallet');
+    void wal.offsetWidth; wal.style.transition = '';
+    await sleep(120);
+    phone.style.opacity = '1';
+    await sleep(220);
+    phone.style.transition = '';
+  }
+  async function demoPull(on){
+    var d = tapDot(); tapAt(180, 230); d.classList.add('on'); await sleep(350); if(!on()) return;
+    d.classList.add('press'); await sleep(150);
+    var t0 = performance.now(), dur = 1100, end = 1.3;
+    while(on()){
+      var t = clamp((performance.now() - t0) / dur), e = 1 - Math.pow(1 - t, 2);
+      wPull = e * end * PULL; wSet(e * end); tapAt(180, 230 + e * 260);
+      if(t >= 1) break;
+      await new Promise(function(r){ requestAnimationFrame(r); });
+    }
+    d.classList.remove('press'); wRelease(); await sleep(180); tapHide();
+  }
+  async function demoTap(on){
+    var d = tapDot(); tapAt(180, 728); d.classList.add('on'); await sleep(550); if(!on()) return tapHide();
+    d.classList.add('press'); await sleep(180);
+    d.classList.remove('press'); ai.click(); await sleep(220); tapHide();
+  }
   async function goState(name){
     var tok = ++gTok; autoTok++;
     var live = function(){ return tok === gTok; };
+    tapHide();
     if(ov.classList.contains('on')) stopListen(false);
     qrClose();
+    if(name === 'walletpull' || name === 'walletnav'){         /* a demonstração começa sempre já na Carteira */
+      var lt = lTok, on = function(){ return live() && lt === lTok; };
+      if(mode === 'chat' || pane !== 'wallet' || busy || wPulling){ await toWalletNow(); if(!on()) return; }
+      await sleep(250); if(!on()) return;
+      if(name === 'walletpull') await demoPull(on); else await demoTap(on);
+      if(!on()) tapHide();
+      return;
+    }
     if(mode === 'chat'){ await new Promise(function(r){ closeChat(r); }); if(!live()) return; }
     if(pane !== 'home'){ showPane('home'); await sleep(560); if(!live()) return; }
     var wantAct = name === 'actions' || name === 'pullctx';
@@ -2009,7 +2070,7 @@ body.embed .side{display:none}
   window.addEventListener('message', function(e){
     var d = e.data;
     if(!d || d.govpt !== 1) return;
-    if(d.free){ autoTok++; return; }
+    if(d.free){ autoTok++; lTok++; tapHide(); return; }
     if(d.go) goState(d.go);
   });
   if(window.__EMBED && window.parent !== window){ try{ window.parent.postMessage({govpt:'ready'}, '*'); }catch(_){} }

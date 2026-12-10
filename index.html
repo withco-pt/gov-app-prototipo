@@ -108,6 +108,8 @@ body.pm #stage{transform:none;transition:opacity .6s ease}
 body.pm #stage2,body.fs #stage2{display:none}
 #pw2{position:absolute;left:0;top:0;width:360px;height:800px;transform-origin:0 0;border-radius:40px;overflow:hidden;background:#0c2060;box-shadow:0 0 0 9px #101828,0 30px 70px rgba(16,24,40,.3)}
 #proto2{width:360px;height:800px;border:0;display:block;pointer-events:none}
+.cap{position:absolute;left:0;right:0;top:calc(100% + 14px);margin:0;text-align:center;font-size:13px;line-height:18px;font-weight:500;color:#6b7489}
+.cap:empty,body.pm .cap,body.fs .cap{display:none}
 #pw{position:absolute;left:0;top:0;width:360px;height:800px;transform-origin:0 0;border-radius:40px;overflow:hidden;background:#0c2060;box-shadow:0 0 0 9px #101828,0 30px 70px rgba(16,24,40,.3)}
 #proto{width:360px;height:800px;border:0;display:block;pointer-events:none}
 #stage.free #proto{pointer-events:auto}
@@ -201,12 +203,19 @@ body.compact .ins,body.compact .two2,body.compact .princ,body.compact .princ.two
 body.compact .phs{grid-template-columns:1fr}
 body.compact .phs img{height:360px}
 .stat h3{font-size:18px;line-height:26px;font-weight:700;margin-bottom:10px}
+.bf.pick{cursor:pointer;transition:border-color .25s,background .25s}
+.bf.pick:hover{border-color:var(--mut)}
+.bf.pick.act{border-color:var(--blue);background:var(--bg)}
+.bf.pick:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.bf .pk{margin-top:10px;font-size:14px;line-height:20px;font-weight:600;color:var(--blue)}
+.bf.pick.act .pk{color:var(--mut)}
+.nhint{margin-top:14px;font-size:14px;line-height:20px;font-weight:600;color:var(--blue)}
 @media (prefers-reduced-motion:reduce){.r,#stage,#pw,#hl,.slide,mark,body{transition:none!important}#hl::after{animation:none}.slide.on .r{transition-delay:0s}}
 </style>
 </head>
 <body>
 <div id="bar"></div>
-<header class="hdr"><b>With Company</b><div class="hr"><span id="cnt" aria-live="polite">01 / 24</span><button id="mode" type="button">Ir para o protótipo</button></div></header>
+<header class="hdr"><b>With Company</b><div class="hr"><span id="cnt" aria-live="polite">01 / 25</span><button id="mode" type="button">Ir para o protótipo</button></div></header>
 
 <main id="deck">
 
@@ -437,6 +446,7 @@ body.compact .phs img{height:360px}
    <li data-box="0,462,360,186">Ficam à vista os cartões preferenciais que cada utilizador definiu.</li>
    <li data-box="148,696,64,64">O botão do assistente está sempre no menu inferior.</li>
   </ol>
+  <p class="nhint r" style="--i:3">Clique nos cartões para ver a interação</p>
  </div>
 </section>
 
@@ -450,6 +460,7 @@ body.compact .phs img{height:360px}
    <li data-box="8,160,344,92">As quatro caixas passam a atalhos em fila, para ganhar espaço.</li>
    <li data-box="0,282,360,184">Os cartões sobem e ficam ao alcance do polegar, e os acessos rápidos ficam visíveis.</li>
   </ol>
+  <p class="nhint r" style="--i:3">Clique nos cartões para ver a interação</p>
  </div>
 </section>
 
@@ -463,6 +474,7 @@ body.compact .phs img{height:360px}
    <li data-box="8,168,344,168">Cada cartão indica as ações que temos por fazer, com um ícone e uma cor que indicam a urgência.</li>
    <li data-box="8,360,344,66">A pesquisa continua sempre disponível.</li>
   </ol>
+  <p class="nhint r" style="--i:3">Clique nos cartões para ver a interação</p>
  </div>
 </section>
 
@@ -472,10 +484,26 @@ body.compact .phs img{height:360px}
   <p class="eb r" style="--i:0">Protótipo · 4 de 8 · Modo conversacional</p>
   <h2 class="r" style="--i:1">Há várias formas de abrir o modo conversacional (AMALIA LLM).</h2>
   <ol class="notes r" style="--i:2">
-   <li data-go="pull">Na home, puxar para baixo no topo da página abre o modo conversacional.</li>
-   <li data-go="pullctx">Em contexto (carteira, serviços ou outro), o gesto para baixo faz o mesmo, e a conversa abre com sugestões específicas dessa página.</li>
-   <li data-go="navbtn" data-box="148,696,64,64">O botão central da barra abre-o a partir de qualquer ecrã.</li>
+   <li data-go="pull">Na home, um swipe down no topo da página abre o modo conversacional.</li>
+   <li data-go="walletpull">Em contexto (carteira, serviços ou outro), o swipe down faz o mesmo, e a conversa abre com sugestões específicas dessa página.</li>
+   <li data-go="navbtn" data-box="148,696,64,64">Um clique no botão central da barra de navegação abre-o a partir de qualquer ecrã.</li>
   </ol>
+  <p class="nhint r" style="--i:3">Clique nos cartões para ver a interação</p>
+ </div>
+</section>
+
+<!-- 19b contextual vs global -->
+<section class="slide ph" data-state="wallet" data-state2="wallet" data-cap1="Contextual" data-cap2="Global" aria-label="Protótipo: LLM contextual e LLM global">
+ <div class="txt">
+  <p class="eb r" style="--i:0">Protótipo · 4 de 8 · Modo conversacional</p>
+  <h2 class="r" style="--i:1">LLM Contextual vs Global</h2>
+  <div class="ba r" style="--i:3;grid-template-columns:1fr">
+   <div class="bf pick" role="button" tabindex="0" data-go="walletpull"><h3>LLM contextual (à esquerda)</h3>
+    <ul><li>Na Carteira, em Serviços e noutras páginas principais, basta deslizar o dedo para baixo no topo da página para abrir o AMALIA LLM.</li><li>As sugestões dizem respeito a essa página.</li></ul></div>
+   <div class="bf pick" role="button" tabindex="0" data-go2="walletnav"><h3>LLM global (à direita)</h3>
+    <ul><li>O botão do AMALIA LLM na barra inferior abre o assistente a partir de qualquer ecrã.</li><li>As sugestões cobrem tudo o que a app faz.</li></ul></div>
+  </div>
+  <p class="nhint r" style="--i:4">Clique nos cartões para ver a interação</p>
  </div>
 </section>
 
@@ -489,6 +517,7 @@ body.compact .phs img{height:360px}
    <li data-box="20,392,320,134">A fala é transcrita para texto, palavra a palavra, à medida que é dita.</li>
    <li data-box="60,706,240,72">Cancelar à esquerda e enviar à direita.</li>
   </ol>
+  <p class="nhint r" style="--i:3">Clique nos cartões para ver a interação</p>
  </div>
 </section>
 
@@ -504,6 +533,7 @@ body.compact .phs img{height:360px}
    <li data-box="14,674,332,98">O campo de escrita continua disponível, e cada resposta indica que foi gerada por inteligência artificial.</li>
    <li>Ao escolher «Renovar o Cartão de Cidadão», a conversa segue cinco passos até ao pagamento.</li>
   </ol>
+  <p class="nhint r" style="--i:4">Clique nos cartões para ver a interação</p>
  </div>
 </section>
 
@@ -518,6 +548,7 @@ body.compact .phs img{height:360px}
    <li data-box="8,256,344,296">Os cartões estão empilhados. Tocar num deles abre o detalhe.</li>
    <li data-box="8,560,344,146">Os restantes documentos ficam em lista por baixo, seguindo padrões de carteira digital bem definidos, como os da Apple Wallet.</li>
   </ol>
+  <p class="nhint r" style="--i:3">Clique nos cartões para ver a interação</p>
  </div>
 </section>
 
@@ -530,6 +561,7 @@ body.compact .phs img{height:360px}
    <li data-box="8,316,344,102">Quando existe um aviso específico ao documento, o AMALIA LLM avisa o utilizador. É possível iniciar o processo de renovação diretamente no cartão.</li>
    <li data-box="278,722,72,72">O código QR de partilha e validação está sempre disponível.</li>
   </ol>
+  <p class="nhint r" style="--i:3">Clique nos cartões para ver a interação</p>
  </div>
 </section>
 
@@ -548,9 +580,11 @@ body.compact .phs img{height:360px}
 
 <div id="stage" aria-label="Protótipo da app">
  <div id="pw"><iframe id="proto" title="Protótipo da app gov.pt"></iframe><div id="hl"></div></div>
+ <p class="cap" id="cap1"></p>
 </div>
 <div id="stage2" aria-hidden="true">
  <div id="pw2"><iframe id="proto2" title="Protótipo da app gov.pt, home com ações" tabindex="-1"></iframe></div>
+ <p class="cap" id="cap2"></p>
 </div>
 <aside id="pmside"><div><p class="eb">Protótipo</p><h2>Experimente a app</h2></div></aside>
 <div id="veil"></div>
@@ -612,10 +646,11 @@ body.compact .phs img{height:360px}
     document.body.classList.toggle('fs', fs);
     var x, y, x2 = 0, pwv = 0;
     var dual = cur >= 0 && !pm && !free && slides[cur].hasAttribute('data-state2');
+    var capH = dual && slides[cur].hasAttribute('data-cap1') ? 36 : 0;
     if(fs){ sc = Math.min(W / 360, H / 800); x = (W - 360 * sc) / 2; y = (H - 800 * sc) / 2; }
     else if(pm){ var s0 = Math.max(.3, Math.min(1.05, W / 360, (H - 24) / 800)); if((W - 360 * s0) / 2 >= 176){ sc = s0; x = (W - 360 * sc) / 2; y = (H - 800 * sc) / 2; } else { sc = Math.max(.3, Math.min(1.05, W / 360, (H - 64 - 12) / 800)); x = (W - 360 * sc) / 2; y = 64 + (H - 64 - 12 - 800 * sc) / 2; } }
-    else if(dual && !compact){ var R = .86 * W - 448; sc = Math.max(.3, Math.min(1.05, (H - 64 - 76 - 28) / 800, (R - 40) / 720)); var tw = 720 * sc + 40; x = W - W * .07 - tw; y = 64 + (H - 64 - 76 - 800 * sc) / 2; x2 = x + 360 * sc + 40; pwv = tw; }
-    else if(dual){ var ph0 = Math.max(150, Math.min(H * .4, 420)); sc = Math.min(ph0 / 800, (W - 48) / 736); x = (W - (720 * sc + 16)) / 2; x2 = x + 360 * sc + 16; y = 72; document.documentElement.style.setProperty('--ptop', (800 * sc + 20) + 'px'); pwv = 720 * sc + 16; }
+    else if(dual && !compact){ var R = .86 * W - 448; sc = Math.max(.3, Math.min(1.05, (H - 64 - 76 - 28 - capH) / 800, (R - 40) / 720)); var tw = 720 * sc + 40; x = W - W * .07 - tw; y = 64 + (H - 64 - 76 - capH - 800 * sc) / 2; x2 = x + 360 * sc + 40; pwv = tw; }
+    else if(dual){ var ph0 = Math.max(150, Math.min(H * .4, 420)); sc = Math.min(ph0 / 800, (W - 48) / 736); x = (W - (720 * sc + 16)) / 2; x2 = x + 360 * sc + 16; y = 72; document.documentElement.style.setProperty('--ptop', (800 * sc + 20 + capH) + 'px'); pwv = 720 * sc + 16; }
     else if(!compact){ sc = Math.max(.35, Math.min(1.05, (H - 64 - 76 - 28) / 800)); x = W - W * .07 - 360 * sc; y = 64 + (H - 64 - 76 - 800 * sc) / 2; }
     else { var ph = Math.max(150, Math.min(H * .4, 420)); sc = ph / 800; x = (W - 360 * sc) / 2; y = 72; document.documentElement.style.setProperty('--ptop', (ph + 20) + 'px'); }
     stage.style.left = x + 'px'; stage.style.top = y + 'px';
@@ -655,6 +690,19 @@ body.compact .phs img{height:360px}
     [].forEach.call(s.querySelectorAll('.notes li'), function(l, k){
       l.addEventListener('click', function(){ stopCycle(); setNote(k); });
     });
+  });
+
+  /* cartões que ativam o protótipo da esquerda (data-go) ou da direita (data-go2) */
+  [].forEach.call(document.querySelectorAll('.bf.pick'), function(c){
+    function run(){
+      if(free) return;
+      [].forEach.call(c.parentNode.querySelectorAll('.bf.pick'), function(o){ o.classList.toggle('act', o === c); });
+      var g = c.getAttribute('data-go'), g2 = c.getAttribute('data-go2');
+      if(g){ curState = g; post({go: g}); }
+      if(g2){ curState2 = g2; post2({go: g2}); }
+    }
+    c.addEventListener('click', run);
+    c.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); run(); } });
   });
 
   /* números a subir */
@@ -722,6 +770,7 @@ body.compact .phs img{height:360px}
     var swap = isDual !== dualPrev && stage.classList.contains('show');
     if(isDual || dualPrev){ stage.classList.add('nofx'); clearTimeout(window.__nfx); if(!isDual) window.__nfx = setTimeout(function(){ if(!dualPrev) stage.classList.remove('nofx'); }, 700); }
     dualPrev = isDual; curState2 = st2;
+    $('#cap1').textContent = slides[i].getAttribute('data-cap1') || ''; $('#cap2').textContent = slides[i].getAttribute('data-cap2') || '';
     if(swap){
       stage.classList.add('fo'); stage2.classList.add('fo');
       setTimeout(function(){ stage2.classList.toggle('show', dualPrev); layout(); void stage.offsetWidth; stage.classList.remove('fo'); stage2.classList.remove('fo'); }, 270);
@@ -739,6 +788,7 @@ body.compact .phs img{height:360px}
     $('#cnt').textContent = (i < 9 ? '0' : '') + (i + 1) + ' / ' + slides.length;
     $('#bar').style.width = ((i + 1) / slides.length * 100) + '%';
     $('#prev').disabled = i === 0; $('#next').disabled = i === slides.length - 1;
+    [].forEach.call(document.querySelectorAll('.bf.pick.act'), function(o){ o.classList.remove('act'); });
     countUp(slides[i]);
     if(st && forceState){ setFree(true); }
     else startCycle();
